@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>单词消消乐</title>
+</head>
+
+<body>
+  <div class="game">
+    <!-- 打乱顺序重新排列 -->
+    <!-- 怎么把单词和意思弄成不固定的 随机从库里寻找 -->
+    <button></button>
+    <button></button>
+    <button></button>
+    <button></button>
+    <button></button>
+    <button></button>
+  </div>
+  <style>
+    /* 清除默认样式 */
+    * {
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .game {
+      display: flex;
+      justify-content: space-evenly;
+      flex-wrap: wrap;
+      align-items: center;
+      width: 250px;
+      height: 365px;
+      background-color: #FFF9E8;
+    }
+
+    button {
+      width: 100px;
+      height: 100px;
+      border-radius: 50px;
+      background-color: #FFB894;
+      font-size: 15px;
+      color: white;
+      font-family: Verdana, sans-serif;
+      /* 添加阴影 */
+      border-bottom: 5px solid #FF9A6C;
+    }
+  </style>
+
+  <script>
+    //获取
+    let game = document.querySelector('.game')
+    let buttons = document.querySelectorAll('button')
+    const btns = document.querySelectorAll('div')
+    console.log(btns);  //NodeList [div.game]
+
+    //用来对应判断的数组
+    let a = ['understand', 'peace', 'forget']
+    let b = ['理解', '和平', '忘记']
+    //用来打乱的数组
+    let arr = a.concat(b)
+
+
+    //1每次打开页面 按钮位置随机
+    //从后往前遍历 拿到的元素和前面的随机交换
+    for (let i = arr.length - 1; i > 0; i--) {
+      let r = Math.floor(Math.random() * i)
+      //元素交换
+      let t = arr[i]
+      arr[i] = arr[r]
+      arr[r] = t
+    }
+
+    //随机交换之后渲染到页面
+    for (let i = 0; i < arr.length; i++) {
+      buttons[i].innerText = arr[i]
+    }
+
+
+    //2 点击对应的两个按钮 就消除
+    let obj = {}  //把内容和按钮存在对象里
+    for (let i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', (e) => {
+        obj[e.target.innerText] = e.target //重复点击也不会有重复的元素
+        //点击两个不同的元素才判断
+        if (judge()) {
+          Object.values(obj)[0].style.visibility = 'hidden'
+          Object.values(obj)[1].style.visibility = 'hidden'
+          obj = {}
+        }
+      })
+    }
+
+    //判断方法
+    function judge() {
+      for (let i = 0; i < a.length; i++) {
+        if (Object.keys(obj).some((values) => values === a[i] && b[i])) {
+          return true
+        }
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>
